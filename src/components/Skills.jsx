@@ -1,36 +1,54 @@
-import { FaChartLine, FaBalanceScale, FaFileInvoiceDollar, FaFileAlt, FaMicrosoft } from "react-icons/fa";
+import {
+  FaChartLine,
+  FaBalanceScale,
+  FaFileInvoiceDollar,
+  FaFileAlt,
+  FaMicrosoft,
+} from "react-icons/fa";
 
-const Skills = () => {
+const Skills = ({ theme }) => {
   return (
     <section id="skills" style={styles.section}>
-      <h2 style={styles.heading}>Core Skills</h2>
+      <h2
+        style={{
+          ...styles.heading,
+          color: theme.accent,
+        }}
+      >
+        Core Skills
+      </h2>
 
       <div style={styles.grid}>
-        <SkillCard 
+        <SkillCard
+          theme={theme}
           icon={<FaFileInvoiceDollar size={30} />}
           title="Accounting"
           desc="Financial recording, reconciliation & ledger management"
         />
 
-        <SkillCard 
+        <SkillCard
+          theme={theme}
           icon={<FaBalanceScale size={30} />}
           title="Taxation"
           desc="GST concepts, compliance & documentation"
         />
 
-        <SkillCard 
+        <SkillCard
+          theme={theme}
           icon={<FaChartLine size={30} />}
           title="Financial Reporting"
           desc="Structured reporting & audit documentation"
         />
 
-        <SkillCard 
+        <SkillCard
+          theme={theme}
           icon={<FaFileAlt size={30} />}
           title="Audit & Compliance"
           desc="SOC1, SOC2 summaries & regulatory review"
         />
 
-        <SkillCard 
+        <SkillCard
+          theme={theme}
           icon={<FaMicrosoft size={30} />}
           title="MS Excel"
           desc="Advanced formulas, reporting & data analysis"
@@ -40,10 +58,21 @@ const Skills = () => {
   );
 };
 
-const SkillCard = ({ icon, title, desc }) => {
+const SkillCard = ({ icon, title, desc, theme }) => {
   return (
-    <div className="skill-card">
-      <div style={styles.icon}>{icon}</div>
+    <div
+      className="skill-card"
+      style={{ backgroundColor: theme.cardBg }}
+    >
+      <div
+        style={{
+          ...styles.icon,
+          color: theme.accent,
+        }}
+      >
+        {icon}
+      </div>
+
       <h3 style={styles.cardTitle}>{title}</h3>
       <p style={styles.cardDesc}>{desc}</p>
     </div>
@@ -53,12 +82,10 @@ const SkillCard = ({ icon, title, desc }) => {
 const styles = {
   section: {
     padding: "100px 10%",
-    backgroundColor: "#f5f7fa",
   },
   heading: {
     fontSize: "32px",
     marginBottom: "50px",
-    color: "#0f172a",
     textAlign: "center",
   },
   grid: {
@@ -68,15 +95,13 @@ const styles = {
   },
   icon: {
     marginBottom: "15px",
-    color: "#0f172a",
   },
   cardTitle: {
     marginBottom: "10px",
-    color: "#0f172a",
   },
   cardDesc: {
-    color: "#475569",
     fontSize: "14px",
+    opacity: 0.8,
   },
 };
 

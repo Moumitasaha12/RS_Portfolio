@@ -1,15 +1,38 @@
-const About = () => {
+import { motion } from "framer-motion";
+
+const About = ({ theme }) => {
   return (
-    <section id="about" style={styles.section}>
-      <div style={styles.container}>
-        
-        {/* Left Side Content */}
+    <motion.section
+      id="about"
+      style={styles.section}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      <div
+        style={{
+          ...styles.container,
+          backgroundColor: theme.cardBg,
+          backdropFilter: "blur(8px)",
+          borderRadius: "16px",
+          padding: "50px",
+        }}
+      >
+        {/* LEFT SIDE */}
         <div style={styles.left}>
-          <h2 style={styles.heading}>About Me</h2>
+          <h2
+            style={{
+              ...styles.heading,
+              color: theme.accent,
+            }}
+          >
+            About Me
+          </h2>
 
           <p style={styles.summary}>
-            Finance professional with experience in financial reporting, audit
-            documentation, compliance review, and taxation processes.
+            Finance professional with experience in financial reporting,
+            audit documentation, compliance review, and taxation processes.
             Experienced in working with international clients and ensuring
             regulatory accuracy in structured financial environments.
           </p>
@@ -21,43 +44,57 @@ const About = () => {
           </p>
         </div>
 
-        {/* Right Side Highlight Cards */}
+        {/* RIGHT SIDE CARDS */}
         <div style={styles.right}>
-          <div className="about-card">
-            <h3 style={styles.cardTitle}>Professional Experience</h3>
+          <div
+            className="about-card"
+            style={{ backgroundColor: theme.background }}
+          >
+            <h3>Professional Experience</h3>
             <p>Associate – PwC Acceleration Center</p>
           </div>
 
-          <div className="about-card">
-            <h3 style={styles.cardTitle}>Core Expertise</h3>
+          <div
+            className="about-card"
+            style={{ backgroundColor: theme.background }}
+          >
+            <h3>Core Expertise</h3>
             <p>Audit, Compliance & Financial Documentation</p>
           </div>
 
-          <div className="about-card">
-            <h3 style={styles.cardTitle}>Technical Proficiency</h3>
+          <div
+            className="about-card"
+            style={{ backgroundColor: theme.background }}
+          >
+            <h3>Technical Proficiency</h3>
             <p>MS Excel, Financial Reporting, Reconciliation</p>
           </div>
         </div>
-
       </div>
-    </section>
+    </motion.section>
   );
 };
 
 const styles = {
   section: {
-    padding: "100px 10%",
-    backgroundColor: "#ffffff",
+    padding: "120px 0",
+    display: "flex",
+    justifyContent: "center",
   },
+
   container: {
+    width: "90%",
+    maxWidth: "1100px",
     display: "flex",
     gap: "60px",
     flexWrap: "wrap",
   },
+
   left: {
     flex: 1,
     minWidth: "300px",
   },
+
   right: {
     flex: 1,
     minWidth: "300px",
@@ -65,20 +102,16 @@ const styles = {
     flexDirection: "column",
     gap: "20px",
   },
+
   heading: {
     fontSize: "32px",
-    marginBottom: "20px",
-    color: "#0f172a",
+    marginBottom: "30px",
   },
+
   summary: {
-    fontSize: "17px",
-    color: "#475569",
     marginBottom: "20px",
     lineHeight: "1.7",
-  },
-  cardTitle: {
-    marginBottom: "8px",
-    color: "#0f172a",
+    opacity: 0.9,
   },
 };
 
