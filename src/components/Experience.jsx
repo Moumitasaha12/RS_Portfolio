@@ -20,12 +20,10 @@ const Experience = ({ theme }) => {
         }}
       >
         <h2 style={{ ...styles.heading, color: theme.accent }}>
-          Experience
+          Professional Experience
         </h2>
 
-        <div style={styles.expCard}>
-
-          {/* LOGO */}
+        <div style={styles.card}>
           <div style={styles.logoWrapper}>
             <img
               src="/pwc_acs_ilogo.jpeg"
@@ -34,19 +32,26 @@ const Experience = ({ theme }) => {
             />
           </div>
 
-          {/* CONTENT */}
           <div style={styles.content}>
             <h3>Associate – PwC Acceleration Center</h3>
-            <p style={styles.date}>2023 – Present</p>
+            <p style={styles.meta}>Kolkata, India</p>
+            <p style={styles.meta}>Oct 2025 – Apr 2026</p>
 
             <ul style={styles.list}>
-              <li>Prepared and summarized SOC1 & SOC2 reports for US-based clients</li>
-              <li>Reviewed compliance documentation ensuring regulatory accuracy</li>
-              <li>Handled CRFS documentation and financial reconciliation</li>
-              <li>Maintained structured audit reporting standards</li>
+              <li>
+                Analyzed and summarized SOC 1 & SOC 2 reports for 100+ U.S. and Canada-based clients supporting audit and compliance requirements.
+              </li>
+              <li>
+                Reviewed and managed CRFS documentation ensuring regulatory accuracy and adherence to internal control standards.
+              </li>
+              <li>
+                Coordinated with cross-functional teams to meet strict reporting deadlines in assurance engagements.
+              </li>
+              <li>
+                Maintained high standards of data confidentiality and compliance with firm policies.
+              </li>
             </ul>
           </div>
-
         </div>
       </div>
     </motion.section>
@@ -68,20 +73,18 @@ const styles = {
   heading: {
     fontSize: "32px",
     marginBottom: "40px",
+    textAlign: "center",
   },
 
-  expCard: {
+  card: {
     display: "flex",
     gap: "30px",
-    alignItems: "flex-start",
     flexWrap: "wrap",
+    alignItems: "flex-start",
   },
 
   logoWrapper: {
     minWidth: "120px",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
   },
 
   logo: {
@@ -91,15 +94,17 @@ const styles = {
 
   content: {
     flex: 1,
-    minWidth: "300px",
+    minWidth: "280px",
   },
 
-  date: {
-    marginBottom: "15px",
+  meta: {
+    fontSize: "14px",
     opacity: 0.7,
+    marginBottom: "6px",
   },
 
   list: {
+    marginTop: "15px",
     lineHeight: "1.8",
   },
 };

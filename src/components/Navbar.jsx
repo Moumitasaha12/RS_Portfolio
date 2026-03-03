@@ -94,16 +94,15 @@ const styles = {
   },
 
   links: {
-    display: "flex",
-    gap: "25px",
-    alignItems: "center",
+  display: "flex",
+  gap: "20px",
+  alignItems: "center",
+  flexWrap: "wrap",
   },
 
   link: {
-    textDecoration: "none",
-    fontSize: "14px",
-    transition: "color 0.3s ease",
-    cursor: "pointer",
+  textDecoration: "none",
+  fontSize: "clamp(12px, 2vw, 14px)",
   },
 
   toggle: {

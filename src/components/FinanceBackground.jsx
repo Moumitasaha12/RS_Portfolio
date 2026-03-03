@@ -1,110 +1,99 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
-const FinanceBackground = ({ theme, darkMode }) => {
+const FinanceBackground = ({ darkMode }) => {
+  const { scrollYProgress } = useScroll();
+
+  // Detect mobile (for reducing intensity)
+  const isMobile = window.innerWidth < 768;
+
+  // Scroll-based parallax transforms
+  const stockScroll = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const barsScroll = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const dollarScroll = useTransform(scrollYProgress, [0, 1], [0, -250]);
+  const percentScroll = useTransform(scrollYProgress, [0, 1], [0, -220]);
+  const gradientScrollX = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+
   return (
-    <div style={styles.container}>
-      <div
+    <div
+      style={{
+        ...styles.container,
+        opacity: isMobile ? 0.04 : 0.1,
+      }}
+    >
+      {/* 🌟 Moving Gradient Light */}
+      <motion.div
         style={{
-          position: "absolute",
-          width: "100%",
-          height: "100%",
+          ...styles.gradient,
+          x: gradientScrollX,
           background: darkMode
-            ? "radial-gradient(circle at 70% 30%, rgba(56,189,248,0.25), transparent 60%)"
-            : "radial-gradient(circle at 70% 30%, rgba(56,189,248,0.1), transparent 60%)",
+            ? "radial-gradient(circle, rgba(56,189,248,0.35) 0%, transparent 70%)"
+            : "radial-gradient(circle, rgba(15,23,42,0.15) 0%, transparent 70%)",
+        }}
+        animate={{ x: [-150, 150, -150] }}
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: "easeInOut",
         }}
       />
 
-
-      {/* GRID */}
-      <div
-        style={{
-          ...styles.grid,
-          backgroundImage: `
-            linear-gradient(${theme.text}10 1px, transparent 1px),
-            linear-gradient(90deg, ${theme.text}10 1px, transparent 1px)
-          `,
-        }}
-      />
-
-      {/* BAR GRAPH */}
-      <div style={styles.bars}>
-        {[50, 80, 60, 90, 70].map((h, i) => (
-          <motion.div
-            key={i}
-            style={{
-              ...styles.bar,
-              backgroundColor: theme.accent,
-            }}
-            animate={{ height: [`${h - 20}px`, `${h}px`] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              repeatType: "reverse",
-              delay: i * 0.3,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* STOCK LINE */}
+      {/* 📈 Stock Line */}
       <motion.svg
         width="100%"
         height="100%"
-        viewBox="0 0 1000 500"
-        style={styles.svg}
+        viewBox="0 0 800 400"
+        style={{ ...styles.svg, y: stockScroll }}
+        animate={{ y: [0, -15, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
-        <motion.path
-          d="M0 350 L200 300 L400 330 L600 250 L800 270 L1000 200"
-          stroke={theme.accent}
-          strokeWidth="2"
+        <path
+          d="M0 320 L120 260 L250 290 L380 210 L520 230 L680 170 L800 140"
+          stroke={darkMode ? "#38bdf8" : "#0f172a"}
+          strokeWidth="3"
           fill="transparent"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 6, repeat: Infinity }}
         />
       </motion.svg>
 
-      {/* FLOATING $ */}
-      <motion.div
-        style={{ ...styles.symbol, color: theme.accent, left: "75%", top: "65%" }}
+      {/* 📊 Bar Chart */}
+      <motion.svg
+        width="200"
+        height="150"
+        viewBox="0 0 200 150"
+        style={{ ...styles.barChart, y: barsScroll }}
         animate={{ y: [0, -20, 0] }}
-        transition={{ duration: 6, repeat: Infinity }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <rect x="10" y="60" width="25" height="80" fill={darkMode ? "#38bdf8" : "#0f172a"} />
+        <rect x="50" y="40" width="25" height="100" fill={darkMode ? "#22c55e" : "#334155"} />
+        <rect x="90" y="70" width="25" height="70" fill={darkMode ? "#facc15" : "#64748b"} />
+        <rect x="130" y="30" width="25" height="110" fill={darkMode ? "#38bdf8" : "#0f172a"} />
+      </motion.svg>
+
+      {/* 💲 Floating Dollar */}
+      <motion.div
+        style={{
+          ...styles.symbol,
+          y: dollarScroll,
+          color: darkMode ? "#22c55e" : "#0f172a",
+        }}
+        animate={{ y: [0, -30, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
         $
       </motion.div>
 
-      {/* FLOATING % */}
+      {/* 📉 Floating Percent */}
       <motion.div
-        style={{ ...styles.symbol, color: theme.accent, left: "15%", top: "40%" }}
-        animate={{ y: [0, 20, 0] }}
-        transition={{ duration: 7, repeat: Infinity }}
+        style={{
+          ...styles.percent,
+          y: percentScroll,
+          color: darkMode ? "#facc15" : "#0f172a",
+        }}
+        animate={{ y: [0, -25, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
       >
         %
       </motion.div>
-
-      {/* PIE CHART */}
-      <motion.svg
-        viewBox="0 0 100 100"
-        style={styles.pie}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-      >
-        <circle
-          cx="50"
-          cy="50"
-          r="40"
-          fill="transparent"
-          stroke={theme.text}
-          strokeWidth="8"
-          opacity="0.2"
-        />
-        <path
-          d="M50 50 L50 10 A40 40 0 0 1 90 50 Z"
-          fill={theme.accent}
-          opacity="0.4"
-        />
-      </motion.svg>
-
     </div>
   );
 };
@@ -117,48 +106,45 @@ const styles = {
     width: "100%",
     height: "100%",
     zIndex: 0,
-    opacity: 0.08,
     pointerEvents: "none",
+    overflow: "hidden",
   },
 
-  grid: {
+  gradient: {
     position: "absolute",
-    width: "100%",
-    height: "100%",
-    backgroundSize: "80px 80px",
-  },
-
-  bars: {
-    position: "absolute",
-    bottom: "10%",
-    left: "5%",
-    display: "flex",
-    gap: "18px",
-    alignItems: "flex-end",
-  },
-
-  bar: {
-    width: "10px",
-    borderRadius: "4px",
+    width: "600px",
+    height: "600px",
+    top: "20%",
+    left: "-200px",
+    filter: "blur(120px)",
+    zIndex: -1,
   },
 
   svg: {
     position: "absolute",
-    top: "25%",
+    top: "20%",
+  },
+
+  barChart: {
+    position: "absolute",
+    top: "60%",
+    left: "55%",
   },
 
   symbol: {
     position: "absolute",
-    fontSize: "80px",
-    fontWeight: "bold",
+    top: "65%",
+    left: "75%",
+    fontSize: "clamp(50px, 8vw, 90px)",
+    fontWeight: "700",
   },
 
-  pie: {
+  percent: {
     position: "absolute",
-    width: "120px",
-    height: "120px",
-    right: "10%",
-    top: "20%",
+    top: "40%",
+    left: "15%",
+    fontSize: "clamp(45px, 7vw, 80px)",
+    fontWeight: "700",
   },
 };
 

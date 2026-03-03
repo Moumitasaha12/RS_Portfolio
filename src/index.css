@@ -21,7 +21,7 @@ body {
    SECTION SPACING
 ========================= */
 section {
-  padding: 100px 10%;
+  padding: 80px 20px;
 }
 
 /* =========================
@@ -73,7 +73,6 @@ button {
 .skill-card:hover,
 .cert-card:hover,
 .edu-card:hover,
-.intern-card:hover,
 .ach-card:hover,
 .exp-card:hover {
   transform: translateY(-6px);
@@ -105,4 +104,71 @@ button {
 .edu-hover:hover {
   transform: translateY(-6px);
   box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.15);
+}
+.intern-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.12);
+}
+.cert-hover-accent {
+  position: relative;
+}
+
+.cert-hover-accent::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--accent-color);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.cert-hover-accent:hover::before {
+  transform: scaleY(1);
+}
+
+.cert-hover-accent:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.12);
+}
+.logo {
+  filter: grayscale(100%);
+  transition: 0.3s ease;
+}
+
+.cert-hover-accent:hover .logo {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+.activity-hover {
+  position: relative;
+}
+
+.activity-hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--accent-color);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.activity-hover:hover::before {
+  transform: scaleY(1);
+}
+
+.activity-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.activity-hover:hover img {
+  transform: scale(1.05);
 }

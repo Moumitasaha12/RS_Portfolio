@@ -128,35 +128,35 @@ const Hero = ({ theme }) => {
 
 const styles = {
   section: {
-    padding: "120px 0",
+    padding: "120px 20px",
     display: "flex",
     justifyContent: "center",
   },
 
   container: {
-    width: "90%",
+    width: "100%",
     maxWidth: "1100px",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     flexWrap: "wrap",
-    gap: "50px",
+    gap: "40px",
   },
 
   left: {
-    flex: 1,
-    minWidth: "300px",
+    flex: "1 1 500px",
+    minWidth: "280px",
   },
 
   right: {
-    flex: 1,
-    minWidth: "300px",
+    flex: "1 1 350px",
     display: "flex",
-    justifyContent: "center",
+    flexDirection: "column",
+    alignItems: "center",
   },
 
   name: {
-    fontSize: "52px",
+    fontSize: "clamp(32px, 6vw, 52px)",
     fontWeight: "700",
     marginBottom: "10px",
   },
@@ -169,49 +169,37 @@ const styles = {
   },
 
   title: {
-    fontSize: "22px",
+    fontSize: "clamp(16px, 3vw, 22px)",
     lineHeight: "1.6",
   },
 
   buttons: {
     marginTop: "20px",
     display: "flex",
-    gap: "20px",
+    gap: "15px",
     flexWrap: "wrap",
   },
 
-  contactInfo: {
-    marginTop: "30px",
-    fontSize: "14px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-    opacity: 0.9,
-  },
-
   primaryBtn: {
-    padding: "12px 24px",
+    padding: "10px 20px",
     textDecoration: "none",
     borderRadius: "6px",
     fontWeight: "600",
-    transition: "0.3s ease",
   },
 
   secondaryBtn: {
-    padding: "12px 24px",
+    padding: "10px 20px",
     textDecoration: "none",
     borderRadius: "6px",
     fontWeight: "600",
-    transition: "0.3s ease",
   },
 
   imageWrapper: {
     position: "relative",
-    width: "280px",
-    height: "280px",
+    width: "clamp(180px, 40vw, 280px)",
+    height: "clamp(180px, 40vw, 280px)",
     borderRadius: "50%",
     overflow: "hidden",
-    animation: "float 4s ease-in-out infinite",
   },
 
   glow: {
@@ -222,17 +210,24 @@ const styles = {
     left: "-10%",
     borderRadius: "50%",
     filter: "blur(60px)",
-    opacity: 0.15,
+    opacity: 0.2,
     zIndex: 0,
-    animation: "pulseGlow 4s ease-in-out infinite",
   },
 
   image: {
     width: "100%",
     height: "100%",
     objectFit: "cover",
-    position: "relative",
-    zIndex: 1,
+  },
+
+  heroContact: {
+    marginTop: "20px",
+    textAlign: "center",
+    fontSize: "14px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    opacity: 0.9,
   },
 };
 

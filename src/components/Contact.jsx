@@ -7,6 +7,9 @@ const Contact = ({ theme }) => {
     message: "",
   });
 
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -14,26 +17,54 @@ const Contact = ({ theme }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
-    alert("Form Submitted (Backend will be connected next)");
+    setLoading(true);
+    setStatus("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus("Message sent successfully!");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus("Failed to send message.");
+      }
+    } catch (error) {
+      setStatus("Something went wrong.");
+    }
+
+    setLoading(false);
   };
 
   return (
     <section id="contact" style={styles.section}>
-      <h2
-        style={{
-          ...styles.heading,
-          color: theme.accent,
-        }}
-      >
-        Contact Me
-      </h2>
-
       <div style={styles.container}>
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <h2 style={{ ...styles.heading, color: theme.accent }}>
+          Let’s Connect
+        </h2>
 
+        <p style={styles.subtitle}>
+          Open to discussions, collaborations, and professional opportunities.
+        </p>
+
+        <form
+          onSubmit={handleSubmit}
+          style={{
+            ...styles.form,
+            backgroundColor: theme.cardBg,
+            border: `1px solid ${theme.border}`,
+          }}
+        >
           <input
             type="text"
             name="name"
@@ -41,12 +72,7 @@ const Contact = ({ theme }) => {
             value={formData.name}
             onChange={handleChange}
             required
-            style={{
-              ...styles.input,
-              backgroundColor: theme.cardBg,
-              color: theme.text,
-              border: `1px solid ${theme.accent}`,
-            }}
+            style={styles.input}
           />
 
           <input
@@ -56,12 +82,7 @@ const Contact = ({ theme }) => {
             value={formData.email}
             onChange={handleChange}
             required
-            style={{
-              ...styles.input,
-              backgroundColor: theme.cardBg,
-              color: theme.text,
-              border: `1px solid ${theme.accent}`,
-            }}
+            style={styles.input}
           />
 
           <textarea
@@ -71,25 +92,22 @@ const Contact = ({ theme }) => {
             value={formData.message}
             onChange={handleChange}
             required
-            style={{
-              ...styles.input,
-              backgroundColor: theme.cardBg,
-              color: theme.text,
-              border: `1px solid ${theme.accent}`,
-            }}
-          ></textarea>
+            style={styles.textarea}
+          />
 
           <button
             type="submit"
+            disabled={loading}
             style={{
               ...styles.button,
               backgroundColor: theme.accent,
               color: theme.background,
             }}
           >
-            Send Message
+            {loading ? "Sending..." : "Drop a Message"}
           </button>
 
+          {status && <p style={styles.status}>{status}</p>}
         </form>
       </div>
     </section>
@@ -98,30 +116,62 @@ const Contact = ({ theme }) => {
 
 const styles = {
   section: {
-    padding: "100px 10%",
-  },
-  heading: {
-    fontSize: "32px",
-    marginBottom: "40px",
-    textAlign: "center",
-  },
-  container: {
+    padding: "100px 20px",
     display: "flex",
     justifyContent: "center",
   },
+
+  container: {
+    width: "100%",
+    maxWidth: "600px",
+    textAlign: "center",
+  },
+
+  heading: {
+    fontSize: "28px",
+    marginBottom: "10px",
+  },
+
+  subtitle: {
+    fontSize: "14px",
+    marginBottom: "30px",
+    opacity: 0.7,
+  },
+
+  form: {
+    padding: "30px",
+    borderRadius: "12px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "15px",
+  },
+
   input: {
     padding: "12px",
-    borderRadius: "8px",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
     fontSize: "14px",
-    outline: "none",
   },
+
+  textarea: {
+    padding: "12px",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
+    fontSize: "14px",
+    resize: "none",
+  },
+
   button: {
     padding: "12px",
-    borderRadius: "8px",
-    cursor: "pointer",
-    fontWeight: "bold",
+    borderRadius: "6px",
     border: "none",
-    transition: "0.3s ease",
+    fontWeight: "600",
+    cursor: "pointer",
+  },
+
+  status: {
+    marginTop: "10px",
+    fontSize: "14px",
   },
 };
 

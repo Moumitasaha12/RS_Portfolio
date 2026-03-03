@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { darkTheme, lightTheme } from "./theme";
+
 import Navbar from "./components/Navbar";
 import FinanceBackground from "./components/FinanceBackground";
 import Hero from "./components/Hero";
@@ -9,8 +10,9 @@ import Internship from "./components/Internship";
 import Education from "./components/Education";
 import Certifications from "./components/Certifications";
 import Skills from "./components/Skills";
-import Achievements from "./components/Achievements";
+import CoCurricular from "./components/CoCurricular";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
   const [darkMode, setDarkMode] = useState(true);
@@ -22,14 +24,15 @@ function App() {
       style={{
         backgroundColor: theme.background,
         color: theme.text,
-        minHeight: "100vh",
         transition: "background-color 0.4s ease, color 0.4s ease",
+        minHeight: "100vh",
+        position: "relative",
       }}
     >
       {/* Animated Finance Background */}
-      <FinanceBackground theme={theme} darkMode={darkMode} />
+      <FinanceBackground darkMode={darkMode} />
 
-      {/* Navbar */}
+      {/* Navigation */}
       <Navbar
         theme={theme}
         darkMode={darkMode}
@@ -39,9 +42,9 @@ function App() {
       {/* Main Content */}
       <main
         style={{
-          marginTop: "80px",
           position: "relative",
           zIndex: 1,
+          marginTop: "80px",
         }}
       >
         <Hero theme={theme} />
@@ -51,8 +54,9 @@ function App() {
         <Education theme={theme} />
         <Certifications theme={theme} />
         <Skills theme={theme} />
-        <Achievements theme={theme} />
+        <CoCurricular theme={theme} />
         <Contact theme={theme} />
+        <Footer theme={theme} />
       </main>
     </div>
   );
