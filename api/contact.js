@@ -1,6 +1,6 @@
-import nodemailer from "nodemailer";
+const nodemailer = require("nodemailer");
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
   }
@@ -13,7 +13,9 @@ export default async function handler(req, res) {
 
   try {
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
@@ -22,7 +24,7 @@ export default async function handler(req, res) {
 
     await transporter.sendMail({
       from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-      to: process.env.RECEIVER_EMAIL,
+      to: process.env.EMAIL_USER,
       subject: `New Message from ${name}`,
       html: `
         <h3>New Portfolio Message</h3>
@@ -34,7 +36,9 @@ export default async function handler(req, res) {
     });
 
     return res.status(200).json({ message: "Email sent successfully" });
+
   } catch (error) {
+    console.error("EMAIL ERROR:", error);
     return res.status(500).json({ message: "Email failed to send" });
   }
-}
+};
